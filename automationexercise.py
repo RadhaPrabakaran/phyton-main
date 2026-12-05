@@ -1,0 +1,23 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+     browser=p.chromium.launch(headless=False)
+     page=browser.new_page()
+     page.goto("https://automationexercise.com/login")
+     page.locator('//a[@href="/login"]').click()
+     page.wait_for_selector('//input[@placeholder="Email Address"][1]').fill("radhu.prabakaran@gmail.com")
+     page.locator('//input[@placeholder="Password"]').fill("Password@123")
+     page.locator('//button[@data-qa="login-button"]').click()
+     page.wait_for_load_state("load")
+     page.locator('(//p[text()="Blue Top"])[1]').hover()
+     page.locator('(//a[@data-product-id="1"])[1]').click()
+     page.locator('//u[text()="View Cart"]').click()
+     page.wait_for_selector('//a[text()="Proceed To Checkout"]').click()
+     page.wait_for_selector('//a[@href="/payment"]').click()
+     page.wait_for_selector('//input[@name="name_on_card"]').fill("Radha")
+     page.locator('//input[@name="card_number"]').fill("1234567890")
+     page.locator('//input[@name="cvc"]').fill("123")
+     page.locator('//input[@name="expiry_month"]').fill("09")
+     page.locator('//input[@name="expiry_year"]').fill("2030")
+     page.locator('//button[@id="submit"]').click()
+     page.wait_for_timeout(5000)
+     

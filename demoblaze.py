@@ -1,0 +1,26 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+     browser=p.chromium.launch(headless=False)
+     page=browser.new_page()
+     page.goto("https://demoblaze.com/index.html")
+     page.locator('//a[@id="login2"]').click()
+     page.wait_for_selector('//input[@id="loginusername"]').fill("Radha Prabakaran")
+     page.locator('//input[@id="loginpassword"]').fill("Password@123")
+     page.locator('//button[@onclick="logIn()"]').click()
+     page.wait_for_load_state("load")
+     page.locator('(//a[@href="prod.html?idp_=5"])[2]').click()
+     page.once("dialog", lambda dialog: dialog.accept())
+     page.locator('(//a[text()="Add to cart"])').click()
+     page.locator('//a[@href="cart.html"]').click()
+     page.wait_for_selector('//button[text()="Place Order"]').click()
+     page.wait_for_selector('//input[@id="name"]').fill("Radha")
+     page.locator('//input[@id="country"]').fill("India")
+     page.locator('//input[@id="city"]').fill("Chennai")
+     page.locator('//input[@id="card"]').fill("123456789")
+     page.locator('//input[@id="month"]').fill("01")
+     page.locator('//input[@id="year"]').fill("2028")
+     page.locator('//button[@onclick="purchaseOrder()"]').click()
+     page.wait_for_selector('//button[text()="OK"]').click()
+     page.wait_for_timeout(5000)
+
+     
